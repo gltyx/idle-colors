@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" w-tid="1">
+<head w-tid="3">
+    
+<title>Idle Colors</title>
+<meta property="og:title" content="Idle Colors"/>
+<meta property="og:url" content="https://idlecolors.on.websim.com?v=262"/>
+<meta property="og:type" content="website"/>
+<meta property="twitter:card" content="summary_large_image"/>
+<meta property="og:image" content="1200.webp"/>
+<meta property="twitter:image" content="1200.webp"/>
+<link  rel="canonical" href="https://websim.com/p/hlpazh5s3r6kkw4c4vvy">
+<link rel="stylesheet" href="fonts.css">
+<style class="websim-injected websim-ios-mobile-fix">
+/* iOS zoom prevention and overscroll behavior - injected by WebSim */
+html, body {
+  touch-action: pan-x pan-y;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+}
+input, textarea, select {
+  font-size: max(1rem, 16px) !important;
+}
+</style>
+<!-- <script class="websim-injected">__WEBSIM_DATA__={"home":false,"hostOrigin":"https://websim.com","apiOrigin":"https://api.websim.com","isTopLevelFrame":true,"project_id":"hlpazh5s3r6kkw4c4vvy","project_version":262,"route":{"type":"project","id":"hlpazh5s3r6kkw4c4vvy"},"baseUrl":"https://idlecolors.on.websim.com"}</script> -->
+<script class="websim-injected" src="index.js"></script>
+<meta charset="UTF-8" w-tid="5"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" w-tid="7"/>
+    <!--title>Idle Colors</title-->
+    <link rel="stylesheet" href="style.css" w-tid="11"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" w-tid="13"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin w-tid="15"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" w-tid="17"/>
+</head>
+<body w-tid="19">
+    <div id="game-container" w-tid="21">
+        <header w-tid="23">
+            <h1 w-tid="25">Idle Colors</h1>
+            <div class="stats-container" w-tid="27">
+                <div class="stat" w-tid="29">
+                    <h2 w-tid="31"><span id="chroma-total" w-tid="33">0</span> Chroma</h2>
+                </div>
+                <div class="stat" w-tid="35">
+                    <p w-tid="37"><span id="chroma-per-second" w-tid="39">0</span></p>
+                </div>
+            </div>
+        </header>
+
+        <main w-tid="41">
+            <div class="tabs" w-tid="43">
+                <button class="tab-link active" onclick="openTab(event, 'Colors')" w-tid="45">Colors</button>
+                <button class="tab-link" onclick="openTab(event, 'Mixer')" w-tid="47">Mixer</button>
+                <button class="tab-link" onclick="openTab(event, 'Rebirth')" w-tid="49">Rebirth</button>
+
+                <button id="rainbow-tab-btn" class="tab-link" onclick="openTab(event, 'Rainbow')" style="display: none;" w-tid="51">Rainbow</button>
+                <button id="transparency-tab-btn" class="tab-link" onclick="openTab(event, 'Transparency')" style="display: none;" w-tid="53">Transparency</button>
+            </div>
+
+            <div id="Colors" class="tab-content" style="display: block;" w-tid="55">
+                <div class="random-color-container" w-tid="57">
+                    <button id="random-color-button" class="upgrade-button" style="display: none;" disabled w-tid="59">Random Color</button>
+                    <p class="random-color-description" w-tid="61">Unlock in Rebirth Colors tab!</p>
+                </div>
+                <div id="color-list" w-tid="63"></div>
+            </div>
+
+            <div id="Mixer" class="tab-content" w-tid="65">
+                <h2 w-tid="67">Color Mixer</h2>
+                <p w-tid="69">Combine two max-level colors to discover a new one!</p>
+                <div id="mixer-ui" w-tid="71">
+                    <div class="mixer-slots" w-tid="73">
+                        <div id="mixer-slot-1" class="mixer-slot" w-tid="75">Drop Color 1</div>
+                        <span class="plus-sign" w-tid="77">+</span>
+                        <div id="mixer-slot-2" class="mixer-slot" w-tid="79">Drop Color 2</div>
+                        <span id="plus-sign-2" class="plus-sign" style="display: none;" w-tid="81">+</span>
+                        <div id="mixer-slot-3" class="mixer-slot" style="display: none;" w-tid="83">Drop Color 3</div>
+                    </div>
+                    <button id="mix-button" class="upgrade-button" disabled w-tid="85">Mix</button>
+                </div>
+                <div id="mixer-message" w-tid="87"></div>
+                 <div id="mixer-drag-tip" class="mixer-drag-tip" style="display: none;" w-tid="89">Dragging doesn't work? Enable different drag mechanic in settings!</div>
+                 <div id="draggable-colors-list" w-tid="91">
+                    <h3 w-tid="93">Available for Mixing (Lvl 10+)</h3>
+                    <div id="mixer-sort-container" w-tid="95">
+                        <label for="mixer-sort" w-tid="97">Sort by:</label>
+                        <select id="mixer-sort" w-tid="99">
+                            <option value="default" w-tid="101">Default</option>
+                            <option value="default_rev" w-tid="103">Default (reversed)</option>
+                            <option value="name_asc" w-tid="105">Name (A-Z)</option>
+                            <option value="name_desc" w-tid="107">Name (Z-A)</option>
+                            <option value="production_desc" w-tid="109">Production (High-Low)</option>
+                            <option value="production_asc" w-tid="111">Production (Low-High)</option>
+                            <option value="rarity" w-tid="113">Rarity</option>
+                            <option value="rainbow" w-tid="115">Rainbow</option>
+                            <option value="similar" w-tid="117">Similar to…</option>
+                        </select>
+                    </div>
+                    <div id="draggable-colors-container" w-tid="119"></div>
+                </div>
+            </div>
+
+            <div id="Rebirth" class="tab-content" w-tid="121">
+                <h2 w-tid="123">Rebirth</h2>
+                <p w-tid="125">Reset your progress to earn Rebirth Points, unlocking powerful permanent upgrades.</p>
+                <div class="rebirth-container" w-tid="127">
+                    <button id="rebirth-button" class="upgrade-button" disabled w-tid="129">Rebirth</button>
+                    <p id="rebirth-requirement" w-tid="131">You need 1,000,000 Chroma to Rebirth.</p>
+                </div>
+
+                <!-- Rebirth Colors integrated here -->
+                <div class="rebirth-stats" style="margin-top:18px;" w-tid="133">
+                    <p w-tid="135">You have <span id="rebirth-points-total" w-tid="137">0</span> Rebirth Points.</p>
+                </div>
+                <div id="rebirth-upgrades-list" w-tid="139"></div>
+            </div>
+
+            <div id="Rainbow" class="tab-content" w-tid="141">
+                <h2 w-tid="143">Rainbow</h2>
+                <div id="rainbow-prestige-container" w-tid="145">
+                    <p w-tid="147">Reset your Rebirth progress to earn Rainbow Points, unlocking the ultimate permanent upgrades.</p>
+                    <div class="rebirth-container" w-tid="149">
+                        <button id="rainbow-button" class="upgrade-button" disabled w-tid="151">Rainbow</button>
+                        <p id="rainbow-requirement" w-tid="153">You need 350 Rebirth Points to perform a Rainbow.</p>
+                    </div>
+                </div>
+                <div id="rainbow-upgrades-container" style="display: none;" w-tid="155">
+                    <div class="rebirth-stats" w-tid="157">
+                        <p w-tid="159">You have <span id="rainbow-points-total" w-tid="161">0</span> Rainbow Points.</p>
+                    </div>
+                    <div id="rainbow-upgrades-list" w-tid="163"></div>
+                </div>
+            </div>
+            
+            <div id="Transparency" class="tab-content" w-tid="165">
+                <h2 w-tid="167">Transparency</h2>
+                <div id="transparency-prestige-container" w-tid="169">
+                    <p w-tid="171">Reset your Rebirth and Rainbow progress to earn Transparency Points, unlocking the most powerful permanent upgrades in the universe.</p>
+                    <div class="rebirth-container" w-tid="173">
+                        <button id="transparency-button" class="upgrade-button" disabled w-tid="175">Go Transparent</button>
+                        <p id="transparency-requirement" w-tid="177">You need 7.5 Rainbow Points to perform a Transparency.</p>
+                    </div>
+                </div>
+                <div id="transparency-upgrades-container" style="display: none;" w-tid="179">
+                    <div class="rebirth-stats" w-tid="181">
+                        <p w-tid="183">You have <span id="transparency-points-total" w-tid="185">0</span> Transparency Points.</p>
+                    </div>
+                    <div id="transparency-upgrades-list" w-tid="187"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer w-tid="189">
+            <button id="save-button" w-tid="191">Save Game</button>
+            <button id="settings-button" w-tid="193">Settings</button>
+            <button id="guide-button" w-tid="195">Guide</button>
+            <button id="index-button" w-tid="197">Index</button>
+            <button id="reset-button" w-tid="199">Reset Game</button>
+        </footer>
+        <div id="notification-container" w-tid="201"></div>
+
+        <!-- Tutorial Panel -->
+        <div id="tutorial-panel" class="tutorial-panel" style="display:none;" w-tid="203">
+            <p id="tutorial-text" w-tid="205"></p>
+        </div>
+
+        <!-- Scroll Buttons -->
+        <button id="scroll-to-bottom-btn" class="scroll-button" style="display: none;" w-tid="207">
+            <img src="arrow_down.png" alt="Scroll Down" w-tid="209"/>
+        </button>
+        <button id="scroll-to-top-btn" class="scroll-button" style="display: none;" w-tid="211">
+            <img src="arrow_up.png" alt="Scroll Up" w-tid="213"/>
+        </button>
+    </div>
+
+    <div id="tooltip" style="display: none;" w-tid="215"></div>
+
+    <div id="level-system-container" style="display:none;" w-tid="217">
+        <h3 w-tid="219">Player Level: <span id="player-level" w-tid="221">1</span></h3>
+        <div class="xp-bar-container" w-tid="223">
+            <div id="xp-bar" class="xp-bar-fill" w-tid="225"></div>
+        </div>
+        <p id="xp-text" w-tid="227">XP: 0 / 100</p>
+        <div id="rarity-chances-display" w-tid="229">
+            <h4 w-tid="231">Rarity Bonuses:</h4>
+            <p w-tid="233">Epic: <span id="epic-chance" w-tid="235">0</span>%</p>
+            <p w-tid="237">Legendary: <span id="legendary-chance" w-tid="239">0</span>%</p>
+            <p w-tid="241">Mythic: <span id="mythic-chance" w-tid="243">0</span>%</p>
+            <p w-tid="245">Divine: <span id="divine-chance" w-tid="247">0</span>%</p>
+        </div>
+    </div>
+
+    <!-- Offline Earnings Modal -->
+    <div id="offline-earnings-modal" class="modal-overlay" style="display: none;" w-tid="249">
+        <div class="modal-content" w-tid="251">
+            <h2 w-tid="253"><span class="emoji" w-tid="255">🟦</span> Welcome Back!</h2>
+            <div class="offline-stats" w-tid="257">
+                <p w-tid="259">You were offline for: <span id="offline-time" w-tid="261"></span></p>
+                <p w-tid="263">While you were offline, your colors made: <span id="offline-money" w-tid="265"></span> Chroma! <span class="emoji" w-tid="267">💰</span></p>
+            </div>
+            <button id="offline-accept-button" class="upgrade-button" w-tid="269">Accept</button>
+        </div>
+    </div>
+
+    <!-- Favorite Color Picker Modal -->
+    <div id="favorite-color-modal" class="modal-overlay" style="display: none;" w-tid="271">
+        <div class="modal-content" w-tid="273">
+            <h2 w-tid="275">Seems like you're new to the game! Pick your favorite color here:</h2>
+            <p style="text-align:center; margin-bottom:10px;" w-tid="277">You will get a reward when you unlock it!</p>
+            <input id="favorite-color-search" type="text" placeholder="Start typing a color name..." style="width:100%; padding:8px; margin-bottom:10px; border-radius:8px; border:1px solid var(--secondary-color); background-color:var(--primary-color); color:var(--font-color);" w-tid="279"/>
+            <div id="favorite-color-results" style="max-height:250px; overflow-y:auto; border:1px solid var(--secondary-color); border-radius:8px; padding:5px;" w-tid="281"></div>
+            <button id="favorite-color-ready-button" class="upgrade-button" style="margin-top:15px; width:100%;" disabled w-tid="283">Ready</button>
+        </div>
+    </div>
+
+    <!-- Similar Color Picker Modal (for mixer sort) -->
+    <div id="similar-color-modal" class="modal-overlay" style="display: none;" w-tid="285">
+        <div class="modal-content" w-tid="287">
+            <h2 w-tid="289">Pick a reference color for sorting:</h2>
+            <input id="similar-color-search" type="text" placeholder="Start typing a color name..." style="width:100%; padding:8px; margin-bottom:10px; border-radius:8px; border:1px solid var(--secondary-color); background-color:var(--primary-color); color:var(--font-color);" w-tid="291"/>
+            <div id="similar-color-results" style="max-height:250px; overflow-y:auto; border:1px solid var(--secondary-color); border-radius:8px; padding:5px;" w-tid="293"></div>
+            <p class="setting-description" style="margin-top:10px;" w-tid="295">Tap a color to use it as the similarity reference.</p>
+        </div>
+    </div>
+
+    <!-- Favorite Color Reward Modal -->
+    <div id="favorite-reward-modal" class="modal-overlay" style="display: none;" w-tid="297">
+        <div class="modal-content" w-tid="299">
+            <h2 w-tid="301">Favorite Color Reward</h2>
+            <p id="favorite-reward-text" style="margin-bottom:10px;" w-tid="303"></p>
+            <p id="favorite-reward-extra" style="margin-bottom:20px;" w-tid="305"></p>
+            <button id="favorite-reward-accept-button" class="upgrade-button" style="width:100%;" w-tid="307">Accept</button>
+        </div>
+    </div>
+
+    <!-- Tutorial Complete Modal -->
+    <div id="tutorial-complete-modal" class="modal-overlay" style="display: none;" w-tid="309">
+        <div class="modal-content" w-tid="311">
+            <h2 w-tid="313">Tutorial completed! Good luck into the game.</h2>
+            <button id="tutorial-complete-ok" class="upgrade-button" style="width:100%; margin-top:15px;" w-tid="315">OK</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay" style="display: none;" w-tid="317">
+        <div class="modal-content" w-tid="319">
+            <button class="modal-close-button" w-tid="321">×</button>
+            <h2 w-tid="323">Settings</h2>
+
+            <!-- Favorite Color Display (read-only) -->
+            <div class="setting-item favorite-color-display" w-tid="325">
+                <label w-tid="327">Favorite Color</label>
+                <div class="favorite-color-display-value" w-tid="329">
+                    <div id="favorite-color-swatch-settings" class="favorite-color-swatch-settings" w-tid="331"></div>
+                    <span id="favorite-color-display-name" w-tid="333">Not chosen yet</span>
+                </div>
+            </div>
+
+            <!-- Change Favorite Color (cooldown-based) -->
+            <div class="setting-item" w-tid="335">
+                <label w-tid="337">Change Favorite Color</label>
+                <button id="change-favorite-button" class="upgrade-button" disabled w-tid="339">Change</button>
+            </div>
+            <p class="setting-description" id="favorite-change-status" w-tid="341">Unlock this in the Rainbow tab.</p>
+
+            <div class="setting-item" w-tid="343">
+                <label for="volume-slider" w-tid="345">Music Volume</label>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.2" w-tid="347"/>
+            </div>
+            <p class="setting-description" w-tid="349">Adjust the volume of the background music.</p>
+            <div class="setting-item" w-tid="351">
+                <label for="setting-click-mix" w-tid="353">Different Color Mix</label>
+                <input type="checkbox" id="setting-click-mix" w-tid="355"/>
+            </div>
+             <p class="setting-description" w-tid="357">Enable an alternative click-based mixing method. Instead of selecting a color then a slot, click a color to see placement options.</p>
+             <div class="setting-item" w-tid="359">
+                <label for="setting-show-rgb" w-tid="361">Show RGB instead of HEX</label>
+                <input type="checkbox" id="setting-show-rgb" w-tid="363"/>
+            </div>
+             <p class="setting-description" w-tid="365">Display color codes in RGB format (e.g., rgb(255, 0, 0)) instead of HEX format (e.g., #FF0000) on the color cards.</p>
+            <div class="setting-item" w-tid="367">
+                <label for="setting-scientific-notation" w-tid="369">Scientific Notation</label>
+                <input type="checkbox" id="setting-scientific-notation" w-tid="371"/>
+            </div>
+            <p class="setting-description" w-tid="373">Display all numbers in scientific notation (e.g., 1.23e+6).</p>
+            <div class="setting-item" w-tid="375">
+                <label for="setting-hide-mixed" w-tid="377">Don't show mixed colors</label>
+                <input type="checkbox" id="setting-hide-mixed" w-tid="379"/>
+            </div>
+            <p class="setting-description" w-tid="381">When a color is in the mixer, hide other colors that have already been mixed with it.</p>
+            <div class="setting-item" w-tid="383">
+                <label for="reset-level-button" w-tid="385">Reset to Level 1</label>
+                <button id="reset-level-button" class="upgrade-button" w-tid="387">Reset</button>
+            </div>
+            <p class="setting-description" w-tid="389">Sets your Player Level to 1 and resets your XP. This is useful for testing or if you feel stuck. Cannot be undone.</p>
+        </div>
+    </div>
+
+    <!-- Guide Modal -->
+    <div id="guide-modal" class="modal-overlay" style="display: none;" w-tid="391">
+        <div class="modal-content" w-tid="393">
+            <button class="modal-close-button" w-tid="395">×</button>
+            <div id="guide-view-container" w-tid="397">
+                <!-- Main Menu View -->
+                <div id="guide-main-menu" w-tid="399">
+                    <h2 w-tid="401">Game Guide</h2>
+                    <p class="guide-intro" w-tid="403">Welcome to the Idle Colors guide! Select a topic below to learn about the core mechanics of the game.</p>
+                    <div class="guide-menu-buttons" w-tid="405">
+                        <button class="guide-menu-button" data-target="guide-rarities-content" w-tid="407">Rarities</button>
+                        <button class="guide-menu-button" data-target="guide-production-content" w-tid="409">Production & Cost</button>
+                        <button class="guide-menu-button" data-target="guide-rebirth-order-content" w-tid="411">Rebirth Colors Order</button>
+                        <button class="guide-menu-button" data-target="guide-mixer-logic-content" w-tid="413">Mixer Logic</button>
+                    </div>
+                </div>
+
+                <!-- Rarities Content View -->
+                <div id="guide-rarities-content" class="guide-content-section" style="display: none;" w-tid="415">
+                    <button class="guide-back-button" w-tid="417">← Back</button>
+                    <h3 w-tid="419">Rarities Guide</h3>
+                    <p w-tid="421">In Idle Colors, every color you discover has a rarity. This is one of the most important factors for your progress, as higher rarities provide a massive boost to Chroma production. This guide will break down everything about how rarities work.</p>
+                    
+                    <h4 w-tid="423">Rarity Tiers & Bonuses</h4>
+                    <p w-tid="425">Each rarity tier gives a multiplier to a color's final production. Legendary colors have a trade-off: they produce a lot, but also cost more to upgrade.</p>
+                    <ul w-tid="427">
+                        <li w-tid="429"><strong w-tid="431">Common / Uncommon:</strong> 1x (Base Production)</li>
+                        <li w-tid="433"><strong w-tid="435">Rare:</strong> 1.4x Production</li>
+                        <li w-tid="437"><strong w-tid="439">Epic:</strong> 2.0x Production</li>
+                        <li w-tid="441"><strong w-tid="443">Legendary:</strong> 4.5x Production & 1.2x Upgrade Cost (20% more expensive)</li>
+                        <li w-tid="445"><strong w-tid="447">Mythic:</strong> 7.0x Production</li>
+                        <li w-tid="449"><strong w-tid="451">Divine:</strong> 20.0x Production</li>
+                    </ul>
+
+                    <h4 w-tid="453">How Rarity is Determined</h4>
+                    <p w-tid="455">The method for determining a new color's rarity changes completely once you unlock the <strong w-tid="457">Player Level system</strong> (by purchasing the 'Transparent Red' upgrade). Below are the two systems explained in detail.</p>
+                    
+                    <h5 w-tid="459">Phase 1: Before Player Levels (The "Early Game")</h5>
+                    <p w-tid="461">Before you unlock Player Levels, rarity is handled by the game's internal color logic and a special lottery for the Legendary tier. During this phase, <strong w-tid="463">Mythic and Divine rarities cannot be obtained</strong>.</p>
+                    <ul w-tid="465">
+                        <li w-tid="467"><strong w-tid="469">Common, Uncommon, Rare, Epic:</strong> For these rarities, the game's color system decides what fits best. When you mix colors, the system looks at the parent colors and the resulting new color's stats and appearance, then assigns a rarity that fits those values.</li>
+                        <li w-tid="471"><strong w-tid="473">Legendary:</strong> This rarity cannot be chosen by the basic color system directly. It can only be obtained through a specific, two-step process:
+                            <ol w-tid="475">
+                                <li w-tid="477"><strong w-tid="479">The Production Check:</strong> The new color's calculated Base Production must be extremely high (over 1 Billion Chroma/second at max level). This is only possible by mixing very powerful parent colors that are themselves high-level and high-rarity. If this check fails, the color cannot be Legendary.</li>
+                                <li w-tid="481"><strong w-tid="483">The Dice Roll:</strong> If the production check passes, you get a small chance for the color to become Legendary. The chance depends on the parents you used:
+                                    <ul w-tid="485">
+                                        <li w-tid="487">Mixing 2 Epic colors: <strong w-tid="489">5% chance</strong> for Legendary.</li>
+                                        <li w-tid="491">Mixing 1 Rare and 1 Epic color: <strong w-tid="493">3% chance</strong> for Legendary.</li>
+                                        <li w-tid="495">Mixing 2 Rare colors: <strong w-tid="497">1% chance</strong> for Legendary.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </li>
+                         <li w-tid="499"><strong w-tid="501">3-Color Legendary Mixes:</strong> If you've unlocked 3-slot mixing, the chances for Legendary (if the production check passes) are more complex:
+                             <ul w-tid="503">
+                                 <li w-tid="505">1 Epic, 1 Rare, 1 Common/Uncommon: <strong w-tid="507">3.5% chance</strong></li>
+                                 <li w-tid="509">2 Epic, 1 Common/Uncommon: <strong w-tid="511">5.5% chance</strong></li>
+                                 <li w-tid="513">2 Epic, 1 Rare: <strong w-tid="515">4.5% chance</strong></li>
+                                 <li w-tid="517">3 Epic colors: <strong w-tid="519">7% chance</strong> (the highest possible!)</li>
+                                 <li w-tid="521">2 Rare, 1 Common/Uncommon: <strong w-tid="523">1.5% chance</strong></li>
+                                 <li w-tid="525">3 Rare colors: <strong w-tid="527">2% chance</strong></li>
+                             </ul>
+                         </li>
+                    </ul>
+
+                    <h5 w-tid="529">Phase 2: With Player Levels (The "Endgame")</h5>
+                    <p w-tid="531">After purchasing the <strong w-tid="533">'Transparent Red'</strong> upgrade, you unlock the Player Level system. You gain XP for every new color you discover. From this point on, your Player Level, not any external system, dictates your chances of finding high-rarity colors. This is the <strong w-tid="535">only phase in which Mythic and Divine colors can be obtained</strong>.</p>
+                    <p w-tid="537">When a new color is created (either through mixing or the 'Random Color' button), the game performs a series of "dice rolls" for each high rarity, starting from the best (Divine). If you succeed on a roll, you get that rarity, and no further rolls are made. If you fail, it tries for the next one down. If all rolls fail, you will default to a Common, Uncommon, or Rare color. This means Divine is checked first, then Mythic, then Legendary, and finally Epic.</p>
+                    <p w-tid="539">Your chances for these top-tier rarities increase significantly as you level up:</p>
+                     <ul w-tid="541">
+                        <li w-tid="543"><strong w-tid="545">Level 1-2:</strong> No bonus chances. You will only find Common, Uncommon, or Rare colors.</li>
+                        <li w-tid="547"><strong w-tid="549">Level 3:</strong> 2% for Epic, 0.3% for Legendary.</li>
+                        <li w-tid="551"><strong w-tid="553">Level 4:</strong> First chance for Mythic rarity (0.1%).</li>
+                        <li w-tid="555"><strong w-tid="557">Level 5:</strong> 5% for Epic, 1.5% for Legendary, 0.2% for Mythic.</li>
+                        <li w-tid="559"><strong w-tid="561">Level 6:</strong> 7% for Epic, 2% for Legendary, 0.3% for Mythic, and a tiny <strong w-tid="563">0.1% for Divine</strong>.</li>
+                        <li w-tid="565"><strong w-tid="567">Level 8:</strong> 10% for Epic, 2.5% for Legendary, 0.7% for Mythic, 0.1% for Divine.</li>
+                        <li w-tid="569"><strong w-tid="571">Level 8+:</strong> The chances continue to scale with each level, making high-rarity colors more and more frequent.</li>
+                    </ul>
+                    
+                    <h5 w-tid="573">Strategies for Acquiring Mythic and Divine Colors</h5>
+                    <p w-tid="575">Since Mythic and Divine colors are exclusively tied to your Player Level, your primary strategy must revolve around maximizing XP gain and leveling up. Here's how:</p>
+                    <ul w-tid="577">
+                        <li w-tid="579"><strong w-tid="581">Unlock the Player Level System:</strong> The absolute first step is to acquire the <strong w-tid="583">'Transparent Red'</strong> upgrade in the Transparency tab. Without this, no amount of mixing will yield Mythic or Divine colors.</li>
+                        <li w-tid="585"><strong w-tid="587">Consistent XP Generation:</strong> You gain XP every time you discover a <strong w-tid="589">new</strong> color. This means:
+                            <ul w-tid="591">
+                                <li w-tid="593"><strong w-tid="595">Mixing New Combinations:</strong> Continue to experiment with mixing different max-level colors to discover previously unseen combinations. Even if the resulting color isn't Mythic or Divine, the act of discovery grants XP, pushing you closer to higher Player Levels. Focus on exploring all possible unique pairings and triple-mixes.</li>
+                                <li w-tid="597"><strong w-tid="599">Utilizing the 'Random Color' Button:</strong> Once unlocked (via 'Max Purple' rebirth upgrade), this button provides a consistent way to discover new colors, especially after you've exhausted most mixer combinations. Use it whenever its cooldown is ready to keep generating XP. Transparency upgrades can significantly reduce its cooldown.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="601"><strong w-tid="603">The Power of Persistence:</strong> Crucially, your Player Level and accumulated XP <strong w-tid="605">do not reset</strong> when you perform a Rebirth, Rainbow, or Transparency. This means your progress towards higher rarity chances is permanent! Every new color you discover contributes to your overall player progression, making it easier to find Mythic and Divine colors in subsequent playthroughs or prestige cycles.</li>
+                        <li w-tid="607"><strong w-tid="609">Focus on Leveling, Not Specific Mixes:</strong> Unlike Phase 1 where specific parent rarities influenced Legendary chances, in Phase 2, the actual rarity of the *parents* you mix doesn't directly influence the chance of getting a Mythic or Divine *result*. It's all about your Player Level. Therefore, your goal should be to discover *any* new color, regardless of its parents, to maximize your XP gain.</li>
+                    </ul>
+                    <p w-tid="611">Remember, Divine rarity is the pinnacle, offering a massive 20x production boost. Obtaining a Divine color is incredibly rare and a true testament to your dedication and Player Level. Mythic colors are also exceedingly rare and powerful, a significant step up from Legendary.</p>
+
+                    <h4 w-tid="613">✨ Shiny Colors: A Special Status</h4>
+                    <p w-tid="615">Shiny is a special property, completely separate from rarity, that any discovered color can have. A Shiny color is visually indicated by a golden border and provides powerful buffs.</p>
+                    <ul w-tid="617">
+                        <li w-tid="619"><strong w-tid="621">Buffs:</strong> 1.5x Production <strong w-tid="623">and</strong> 0.7x Upgrade Cost (a 30% discount!). This makes them incredibly valuable.</li>
+                        <li w-tid="625"><strong w-tid="627">How to get them:</strong> Shiny chances come from two specific upgrades. They are checked separately, meaning you get two chances for a color to be shiny if you have both upgrades.
+                            <ul w-tid="629">
+                                <li w-tid="631"><strong w-tid="633">'Max Cyan' (Rebirth Upgrade):</strong> Grants a 5% chance for any newly discovered color to be Shiny.</li>
+                                <li w-tid="635"><strong w-tid="637">'Transparent White' (Transparency Upgrade):</strong> Provides an additional, separate 2.5% chance for a color to be Shiny.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Production & Cost Content View -->
+                <div id="guide-production-content" class="guide-content-section" style="display: none;" w-tid="639">
+                    <button class="guide-back-button" w-tid="641">← Back</button>
+                    <h3 w-tid="643">Production & Cost Guide</h3>
+
+                    <h4 w-tid="645">How Production is Calculated</h4>
+                    <p w-tid="647">A color's final Chroma Per Second (C/s) is determined by multiplying several factors together:</p>
+                    <ol w-tid="649">
+                        <li w-tid="651"><strong w-tid="653">Base Production:</strong> A starting value unique to each color.</li>
+                        <li w-tid="655"><strong w-tid="657">Level Multiplier:</strong> The higher the level, the bigger the bonus. For example, level 10 gives a much larger bonus than 10x the production of level 1.</li>
+                        <li w-tid="659"><strong w-tid="661">Rarity Multiplier:</strong> The bonus you get from the color's rarity (e.g., 4.5x for Legendary).</li>
+                        <li w-tid="663"><strong w-tid="665">Shiny Bonus:</strong> A 1.5x multiplier if the color is shiny.</li>
+                        <li w-tid="667"><strong w-tid="669">Global Upgrade Multipliers:</strong> Several Rebirth and Rainbow upgrades provide game-wide production boosts (e.g., 'Max Green' gives 1.5x to all colors). These all stack multiplicatively.</li>
+                    </ol>
+
+                    <h4 w-tid="671">How Upgrade Cost is Calculated</h4>
+                    <p w-tid="673">The cost to level up a color also has its own formula:</p>
+                    <ol w-tid="675">
+                        <li w-tid="677"><strong w-tid="679">Base Cost:</strong> A starting value unique to each color.</li>
+                        <li w-tid="681"><strong w-tid="683">Cost Multiplier:</strong> Each color has its own cost multiplier (usually between 1.15 and 1.3). Each level up becomes more expensive based on this rate.</li>
+                        <li w-tid="685"><strong w-tid="687">Shiny Discount:</strong> If a color is shiny, all its upgrade costs are multiplied by 0.7 (a 30% discount).</li>
+                        <li w-tid="689"><strong w-tid="691">Legendary Penalty:</strong> If a color is Legendary, its upgrade costs are multiplied by 1.2 (a 20% increase) to balance its high production.</li>
+                    </ol>
+
+                    <h4 w-tid="693">Procedurally Generated Colors (Mixing)</h4>
+                    <p w-tid="695">When you mix colors that don't have a pre-defined result, the game uses a deterministic, stat-based generator to create a new one. Here's how its stats are determined:</p>
+                    <ul w-tid="697">
+                        <li w-tid="699">The game calculates what the production of the parent colors would be at their maximum level.</li>
+                        <li w-tid="701">It then sets the new color's <strong w-tid="703">Base Production</strong> so that its max-level production will be slightly higher (for 2-color mixes) or slightly lower but still strong (for 3-color mixes) than the combined parents. This keeps mixing as a steady step forward without breaking balance.</li>
+                        <li w-tid="705">The game sets the new color's <strong w-tid="707">Base Cost</strong> to be roughly 35–45 times its Base Production. This keeps costs meaningful but not absurd relative to income.</li>
+                        <li w-tid="709">The resulting color's hex value is averaged from the parents, and the game finds the closest match in a large external color-name list. That real-world name is used for the color, and its rarity is chosen using the same rarity rules described in the Rarities and Mixer guides (including Legendary checks and Player Level rolls).</li>
+                    </ul>
+                </div>
+
+                <!-- Rebirth Colors Buy Order Content View -->
+                <div id="guide-rebirth-order-content" class="guide-content-section" style="display: none;" w-tid="711">
+                    <button class="guide-back-button" w-tid="713">← Back</button>
+                    <h3 w-tid="715">Rebirth Colors Buy Order Guide</h3>
+
+                    <h4 w-tid="717">Goals of an Efficient Buy Order</h4>
+                    <p w-tid="719">The Rebirth Colors (Max Red, Max Green, etc.) are permanent upgrades that define the pace of your entire run. A good buy order aims to:</p>
+                    <ul w-tid="721">
+                        <li w-tid="723">Increase Chroma income early so you can reach Rebirth faster.</li>
+                        <li w-tid="725">Unlock key mechanics (Mixer, Random Color, Rainbow, Transparency) as soon as they become efficient, not just possible.</li>
+                        <li w-tid="727">Minimize “dead” upgrades that give bonuses you won’t fully use yet.</li>
+                    </ul>
+                    <p w-tid="729">This section provides a practical, step-by-step route, assuming a normal progression with no external boosts.</p>
+
+                    <h4 w-tid="731">Early Game Route (First Few Rebirths)</h4>
+                    <p w-tid="733">In the early game, your only goal is to reach Rebirth faster and unlock more tools. At this stage, you will usually follow this order:</p>
+                    <ol w-tid="735">
+                        <li w-tid="737">
+                            <strong w-tid="739">1. Max Red (Cost: 1 RP)</strong><br w-tid="741"/>
+                            <ul w-tid="743">
+                                <li w-tid="745">Effect: Newly discovered colors (except Red, Green, Blue) start with +1 level.</li>
+                                <li w-tid="747">Why first: It immediately speeds up <em w-tid="749">all</em> new discoveries, making every mix more valuable and shortening time to your next Rebirth.</li>
+                                <li w-tid="751">Result: Colors ramp up faster, making your early mixing far less painful.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="753">
+                            <strong w-tid="755">2. Max Green (Cost: 1.5 RP)</strong><br w-tid="757"/>
+                            <ul w-tid="759">
+                                <li w-tid="761">Effect: Colors enter the Mixer at level 8 instead of 10, and you gain a global x1.5 Chroma multiplier.</li>
+                                <li w-tid="763">Why second: The global production boost is huge and permanent, and earlier Mixer access lets you start generating new colors earlier in each run.</li>
+                                <li w-tid="765">Synergy: Combines nicely with Max Red because every new color now enters the game stronger and reaches Mixer usability sooner.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="767">
+                            <strong w-tid="769">3. Max Blue (Cost: 3 RP)</strong><br w-tid="771"/>
+                            <ul w-tid="773">
+                                <li w-tid="775">Effect: Raises max color level from 10 to 12.</li>
+                                <li w-tid="777">Why third: This doesn’t feel strong immediately, but it increases your long-term scaling, especially for your best colors and future procedurally generated ones.</li>
+                                <li w-tid="779">When to buy: After you can comfortably reach a few RP per Rebirth; buying it too early delays stronger multipliers.</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h4 w-tid="781">Mid Game Route (Chasing Strong Multipliers)</h4>
+                    <p w-tid="783">Once you have the “RGB trio”, you want to scale your Rebirth Points and Chroma as hard as possible and unlock more tools:</p>
+                    <ol start="4" w-tid="785">
+                        <li w-tid="787">
+                            <strong w-tid="789">4. Max Yellow (Cost: 5 RP)</strong><br w-tid="791"/>
+                            <ul w-tid="793">
+                                <li w-tid="795">Effect: x2.5 Chroma and x1.5 Rebirth Points.</li>
+                                <li w-tid="797">Why now: This is your first massive global multiplier that affects <em w-tid="799">everything</em> you do. It is one of the most impactful upgrades in the entire Rebirth tree.</li>
+                                <li w-tid="801">Tip: After buying Max Yellow, it’s often worth doing a couple of fast Rebirths just to enjoy the RP multiplier.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="803">
+                            <strong w-tid="805">5. Max Cyan (Cost: 8 RP)</strong><br w-tid="807"/>
+                            <ul w-tid="809">
+                                <li w-tid="811">Effect: 5% chance for newly discovered colors to be Shiny (x1.5 Production, x0.7 Upgrade Cost).</li>
+                                <li w-tid="813">Why now: Shiny colors are both stronger and cheaper to level, making them ideal anchor colors in each run.</li>
+                                <li w-tid="815">Synergy: Shiny Legendary/Mythic/Divine colors later are insanely strong, so this is future-proofing your account.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="817">
+                            <strong w-tid="819">6. Max Purple (Cost: 15 RP)</strong><br w-tid="821"/>
+                            <ul w-tid="823">
+                                <li w-tid="825">Effect: Unlocks the Random Color button (150s cooldown baseline).</li>
+                                <li w-tid="827">Why now: Random Color gives you a steady stream of new procedurally generated colors. This is important for filling out your collection and, once you unlock Player Levels, for XP generation.</li>
+                                <li w-tid="829">Note: At this stage the cooldown feels long, but later upgrades (Crimson, Transparent White) make it very strong.</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h4 w-tid="831">Unlocking Rainbow & Beyond</h4>
+                    <ol start="7" w-tid="833">
+                        <li w-tid="835">
+                            <strong w-tid="837">7. Max White (Cost: 20 RP)</strong><br w-tid="839"/>
+                            <ul w-tid="841">
+                                <li w-tid="843">Effect: Unlocks 3-slot mixing in the Mixer.</li>
+                                <li w-tid="845">Why now: 3-slot mixing opens the door to stronger AI colors and special legendary chances. It also gives you much more flexibility in color combinations.</li>
+                                <li w-tid="847">Tip: Once you have Max White, start experimenting with triple mixes from your strongest high-rarity colors.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="849">
+                            <strong w-tid="851">8. Max Black (Cost: 100 RP)</strong><br w-tid="853"/>
+                            <ul w-tid="855">
+                                <li w-tid="857">Effect: Unlocks the Rainbow prestige layer and gives x3 Rebirth Points.</li>
+                                <li w-tid="859">Why now: This is your gateway to the Rainbow system, which then feeds back even more RP scaling and unlocks the Pink-tier Rebirth upgrades.</li>
+                                <li w-tid="861">Strategy: Don’t rush Max Black until you can reasonably afford it without stalling your normal progression; it’s expensive but crucial.</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h4 w-tid="863">Pink Tier Rebirth Upgrades (Late Game)</h4>
+                    <p w-tid="865">The pink-tier Rebirth upgrades appear once you purchase the Rainbow Pink upgrade. They are extremely strong and designed for late-game scaling:</p>
+                    <ul w-tid="867">
+                        <li w-tid="869">
+                            <strong w-tid="871">Max Brown</strong><br w-tid="873"/>
+                            <ul w-tid="875">
+                                <li w-tid="877">Effect: All colors get +2 levels on discovery, and Red, Green, Blue start at level 8 after Rebirth (also stacks with Max Red).</li>
+                                <li w-tid="879">Use: Best for speeding up the early part of each run and making new AI colors immediately impactful.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="881">
+                            <strong w-tid="883">Max Grey</strong><br w-tid="885"/>
+                            <ul w-tid="887">
+                                <li w-tid="889">Effect: Increases max color level by 2 and synergizes later with Rainbow Grey’s higher max levels.</li>
+                                <li w-tid="891">Use: Pure scaling – all your best colors benefit from a higher ceiling, which scales especially well with multiplicative bonuses.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="893">
+                            <strong w-tid="895">Max Crimson</strong><br w-tid="897"/>
+                            <ul w-tid="899">
+                                <li w-tid="901">Effect: Sets Random Color cooldown to 110 seconds and multiplies your Rebirth Points by x3.</li>
+                                <li w-tid="903">Use: Extremely powerful for both RP farming and color collection. Pairs very well with Transparent White later.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="905">
+                            <strong w-tid="907">Max Pink</strong><br w-tid="909"/>
+                            <ul w-tid="911">
+                                <li w-tid="913">Effect: x10 Rebirth Points and unlocks the Transparency layer.</li>
+                                <li w-tid="915">Use: This is a high-priority target once you can reach it. It massively accelerates RP gain and opens the endgame Transparency system.</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h4 w-tid="917">Recommended Overall Buy Order (Summary)</h4>
+                    <p w-tid="919">If you want a simple “follow this” route, use this as a baseline (you can always adjust if you enjoy experimenting):</p>
+                    <ol w-tid="921">
+                        <li w-tid="923"><strong w-tid="925">Max Red</strong></li>
+                        <li w-tid="927"><strong w-tid="929">Max Green</strong></li>
+                        <li w-tid="931"><strong w-tid="933">Max Blue</strong></li>
+                        <li w-tid="935"><strong w-tid="937">Max Yellow</strong></li>
+                        <li w-tid="939"><strong w-tid="941">Max Cyan</strong></li>
+                        <li w-tid="943"><strong w-tid="945">Max Purple</strong></li>
+                        <li w-tid="947"><strong w-tid="949">Max White</strong></li>
+                        <li w-tid="951"><strong w-tid="953">Max Black</strong> (then start using Rainbow)</li>
+                        <li w-tid="955"><strong w-tid="957">Pink-tier (Brown / Grey / Crimson / Pink)</strong> in whatever order best fits your current bottleneck (income, RP, Random Color reliance).</li>
+                    </ol>
+                    <p w-tid="959">Remember: Rebirth upgrades are permanent. Even if you take a slightly “suboptimal” route, you are never truly wasting progress; you are just changing which bonuses you get earlier.</p>
+                </div>
+
+                <!-- Mixer Logic Content View -->
+                <div id="guide-mixer-logic-content" class="guide-content-section" style="display: none;" w-tid="961">
+                    <button class="guide-back-button" w-tid="963">← Back</button>
+                    <h3 w-tid="965">Complete Mixer Logic Guide</h3>
+
+                    <h4 w-tid="967">Basic Mixer Rules</h4>
+                    <p w-tid="969">The Mixer is where you combine colors to discover new ones. It follows a clear set of rules:</p>
+                    <ul w-tid="971">
+                        <li w-tid="973">You can mix 2 colors by default; 3-slot mixing unlocks with the <strong w-tid="975">Max White</strong> Rebirth upgrade.</li>
+                        <li w-tid="977">Only colors at or above a certain level are available for mixing. This threshold starts at max level (10) and is lowered by some upgrades (e.g., Max Green, Rainbow Grey, Transparent White).</li>
+                        <li w-tid="979">When you mix colors, one of two things happens:
+                            <ul w-tid="981">
+                                <li w-tid="983">You get a <strong w-tid="985">pre-defined color</strong> (like Yellow from Red + Green), or</li>
+                                <li w-tid="987">The game uses its internal generator to create a <strong w-tid="989">brand-new color</strong> if no pre-defined result exists.</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h4 w-tid="991">Pre-Defined Mixes vs AI Mixes</h4>
+                    <p w-tid="993">Some color combinations are “baked into” the game. For example, Red + Green always makes Yellow. The logic is:</p>
+                    <ol w-tid="995">
+                        <li w-tid="997">Take your chosen colors and sort them (internally) by ID to form a unique “combination key”.</li>
+                        <li w-tid="999">Check <strong w-tid="1001">pre-defined color data</strong> for a matching components list:
+                            <ul w-tid="1003">
+                                <li w-tid="1005">If a match exists and the resulting color is not yet unlocked, you instantly unlock that color and give it minimum starting level (affected by Max Red/Brown, etc.).</li>
+                                <li w-tid="1007">The combination is added to your internal “completed mixes” list so the game knows you’ve discovered that result.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="1009">If no pre-defined color matches the combination, the game checks whether this exact set of components has ever been mixed before:
+                            <ul w-tid="1011">
+                                <li w-tid="1013">If yes: you’ve already discovered the result, so the Mixer tells you that you already know this mix.</li>
+                                <li w-tid="1015">If no: the game uses its deterministic generator to create a completely new color with its own name, stats, rarity, and hex code.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <p w-tid="1017">This means <strong w-tid="1019">every unique combination of components can only unlock something new once</strong>. After that, it’s already in your discovered pool.</p>
+
+                    <h4 w-tid="1021">Procedural Color Generation Details</h4>
+                    <p w-tid="1023">When the game needs to generate a new color (2-color or 3-color mixing), it uses a deterministic system based entirely on existing colors and your upgrades:</p>
+                    <ol w-tid="1025">
+                        <li w-tid="1027">Compute each parent’s <strong w-tid="1029">theoretical max-level production</strong> based on your current global upgrade state (Rebirth/Rainbow/Transparency bonuses).</li>
+                        <li w-tid="1031">Sum these max-level values and apply a multiplier:
+                            <ul w-tid="1033">
+                                <li w-tid="1035">For 2-color mixes, the target child is roughly a bit stronger than both parents combined (around 1.1x).</li>
+                                <li w-tid="1037">For 3-color mixes, the child is slightly under the total sum (around 0.9x) to keep things balanced.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="1039">Back-calculate the <strong w-tid="1041">Base Production</strong> for the new color so that, when leveled to max with your current rules, it hits that target production.</li>
+                        <li w-tid="1043">Set the <strong w-tid="1045">Base Cost</strong> as a factor of Base Production (roughly 35x–45x), aiming to keep costs meaningful but not absurd.</li>
+                        <li w-tid="1047">Choose a hex color for the result by averaging the RGB components of the parents, then look up the closest matching entry in a large color-name list (like “1989 Miami Hotline” or “21st Century Blue”). That name becomes the color’s name.</li>
+                        <li w-tid="1049">Assign a rarity using:
+                            <ul w-tid="1051">
+                                <li w-tid="1053">The pre-level Legendary rules (production threshold + parent-rarity based chance) when Player Levels are locked.</li>
+                                <li w-tid="1055">The Player Level rarity rolls (Divine → Mythic → Legendary → Epic) after unlocking Transparent Red.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <p w-tid="1057">The game then stores the new color in your <strong w-tid="1059">colorConfig</strong>, marks the combination as completed, and unlocks the color at a starting level boosted by Max Red/Brown, etc.</p>
+
+                    <h4 w-tid="1061">Legendary, Mythic & Divine in the Mixer</h4>
+                    <p w-tid="1063">The Mixer’s rarity logic is split into two phases, just like the general rarities system:</p>
+                    <ul w-tid="1065">
+                        <li w-tid="1067"><strong w-tid="1069">Before Player Levels (no Transparent Red yet):</strong>
+                            <ul w-tid="1071">
+                                <li w-tid="1073">The game checks if the new color’s <em w-tid="1075">theoretical</em> max-level production is extremely high (over 1B C/s).</li>
+                                <li w-tid="1077">If it is, then it rolls for a <strong w-tid="1079">Legendary</strong> outcome based on the rarities of the parents and whether you used 2 or 3 colors (see Rarities Guide for exact percentages).</li>
+                                <li w-tid="1081">If the Legendary roll fails or the production check fails, a lower rarity (Common–Epic) is chosen instead.</li>
+                                <li w-tid="1083">Mythic and Divine are impossible in this phase.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="1085"><strong w-tid="1087">After unlocking Player Levels (Transparent Red):</strong>
+                            <ul w-tid="1089">
+                                <li w-tid="1091">Legendary/Mythic/Divine are no longer decided by parent rarities.</li>
+                                <li w-tid="1093">Instead, whenever a new color is created in the Mixer, the game rolls rarity in this order: Divine → Mythic → Legendary → Epic, using your current <strong w-tid="1095">Player Level chances</strong>.</li>
+                                <li w-tid="1097">If all rolls fail, you get a lower-tier rarity (Common/Uncommon/Rare) based on the base rarity distribution.</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h4 w-tid="1099">Shiny Rolls in the Mixer</h4>
+                    <p w-tid="1101">Every time you discover a new color via the Mixer (pre-defined or AI-generated), the game performs up to two independent Shiny rolls:</p>
+                    <ul w-tid="1103">
+                        <li w-tid="1105">If you own <strong w-tid="1107">Max Cyan</strong>: 5% chance to be Shiny.</li>
+                        <li w-tid="1109">If you own <strong w-tid="1111">Transparent White</strong>: an additional 2.5% chance.</li>
+                    </ul>
+                    <p w-tid="1113">These checks are independent, meaning having both upgrades effectively gives you around a 7.375% total chance for Shiny per discovery. Shiny status is applied after rarity is decided, so you can have Shiny Legendary/Mythic/Divine colors.</p>
+
+                    <h4 w-tid="1115">Mixer Slot Rules & Anti-Cheese</h4>
+                    <ul w-tid="1117">
+                        <li w-tid="1119">Without Max White, you can only use <strong w-tid="1121">2 slots</strong> and cannot mix a color with itself.</li>
+                        <li w-tid="1123">With Max White (3-slot mode):
+                            <ul w-tid="1125">
+                                <li w-tid="1127">You may use the same color <strong w-tid="1129">twice</strong> (e.g., A + A + B), but never three times (A + A + A is blocked).</li>
+                                <li w-tid="1131">This prevents trivial “triple stacking” of a single overpowered color while still allowing some repetition.</li>
+                            </ul>
+                        </li>
+                        <li w-tid="1133">If you attempt a mix that has already been discovered (pre-defined or AI), the Mixer clearly tells you that you already know the result and doesn’t create a duplicate.</li>
+                    </ul>
+
+                    <h4 w-tid="1135">XP and the Mixer</h4>
+                    <p w-tid="1137">Once you unlock the Player Level system (Transparent Red), the Mixer becomes a major XP source:</p>
+                    <ul w-tid="1139">
+                        <li w-tid="1141">Every time you discover a <strong w-tid="1143">new</strong> color via mixing, you gain a small amount of XP (1–3).</li>
+                        <li w-tid="1145">This XP is permanent and does not reset on Rebirth, Rainbow, or Transparency.</li>
+                        <li w-tid="1147">The more unique combinations you try, the faster your Player Level rises, increasing your future chances for Mythic and Divine colors.</li>
+                    </ul>
+
+                    <h4 w-tid="1149">Practical Mixer Strategy</h4>
+                    <ul w-tid="1151">
+                        <li w-tid="1153"><strong w-tid="1155">Early Game:</strong> Focus on unlocking all pre-defined mixes (like Yellow, Purple, Cyan, White). This gives a solid base of strong colors to work with.</li>
+                        <li w-tid="1157"><strong w-tid="1159">Mid Game:</strong> Use your highest rarity and highest level colors in the Mixer to push generated results above the Legendary threshold. Prioritize combinations that you haven’t tried before.</li>
+                        <li w-tid="1161"><strong w-tid="1163">3-Slot Era:</strong> Once Max White is purchased, experiment with triple mixes that combine several strong parents. This is where many of your most powerful generated colors will come from.</li>
+                        <li w-tid="1165"><strong w-tid="1167">Late Game (with Player Levels):</strong> Treat every new mix as both a chance for a top-tier rarity and a source of XP. Don’t obsess over “perfect parents”; instead, aim to systematically cover as many unique combinations as possible.</li>
+                    </ul>
+                    <p w-tid="1169">If you ever feel stuck, remember: as long as you are mixing <strong w-tid="1171">new combinations</strong> and discovering colors you haven’t seen before, you are progressing your account through XP and potential high-rarity hits.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Color Index Modal -->
+    <div id="index-modal" class="modal-overlay" style="display:none;" w-tid="1173">
+        <div class="modal-content index-modal-content" w-tid="1175">
+            <button class="modal-close-button" id="index-close-button" w-tid="1177">×</button>
+            <div id="index-toolbar" w-tid="1179">
+                <div class="index-toolbar-row" w-tid="1181">
+                    <select id="index-sort-select" w-tid="1183">
+                        <option value="name_asc" w-tid="1185">Name (A-Z)</option>
+                        <option value="name_desc" w-tid="1187">Name (Z-A)</option>
+                        <option value="rainbow" w-tid="1189">Rainbow</option>
+                        <option value="rainbow_rev" w-tid="1191">Rainbow (Opposite)</option>
+                        <option value="prod_desc" w-tid="1193">Highest production</option>
+                        <option value="rarity_desc" w-tid="1195">Highest rarity</option>
+                        <option value="unlocked_first" w-tid="1197">Unlocked first</option>
+                        <option value="locked_first" w-tid="1199">Locked first</option>
+                        <option value="similar" w-tid="1201">Similar to…</option>
+                    </select>
+                    <button id="index-reset-button" class="upgrade-button index-toolbar-button" w-tid="1203">Reset Index</button>
+                    <div id="index-count" style="margin-left:12px; font-weight:700; align-self:center; color:var(--font-color);" w-tid="1205">0 / 0</div>
+                </div>
+                <div class="index-toolbar-row" w-tid="1207">
+                    <input id="index-search-input" type="text" placeholder="Search color name..." w-tid="1209"/>
+                    <button id="index-back-to-grid" class="upgrade-button index-toolbar-button" style="display:none;" w-tid="1211">Back</button>
+                </div>
+            </div>
+            <div id="index-grid-view" w-tid="1213">
+                <div id="index-grid" w-tid="1215"></div>
+                <button id="index-show-more-button" class="upgrade-button index-show-more" w-tid="1217">Show More</button>
+            </div>
+            <div id="index-detail-view" style="display:none;" w-tid="1219">
+                <div id="index-detail-content" w-tid="1221"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="importmap" w-tid="1223">{
+  "imports": {
+    "canvas-confetti": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.module.mjs"
+  }
+}</script>
+    <script src="script.js" type="module" w-tid="1225"></script>
+    <audio id="background-music" src="music.mp3" loop preload="auto" w-tid="1227"></audio>
+<!-- <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script> -->
+</body>
+</html>
